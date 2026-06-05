@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Copeland Weather</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="masthead">
+          <div>
+            <p class="eyebrow">Copeland</p>
+            <h1 id="app-title">Current Weather</h1>
+          </div>
+          <label class="units">
+            <span>Units</span>
+            <select id="units">
+              <option value="imperial">Imperial</option>
+              <option value="metric">Metric</option>
+              <option value="standard">Standard</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="lookup-tabs" role="tablist" aria-label="Weather lookup type">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-mode="city">City</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="zip">ZIP</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="coordinates">GPS</button>
+        </div>
+
+        <form id="weather-form" class="lookup-form">
+          <fieldset class="fields is-active" data-panel="city">
+            <label>
+              <span>City</span>
+              <input id="city" name="city" autocomplete="address-level2" placeholder="Chicago">
+            </label>
+            <label>
+              <span>Country</span>
+              <input id="city-country" name="country" maxlength="2" placeholder="US">
+            </label>
+          </fieldset>
+
+          <fieldset class="fields" data-panel="zip">
+            <label>
+              <span>ZIP code</span>
+              <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="60601">
+            </label>
+            <label>
+              <span>Country</span>
+              <input id="zip-country" name="zipCountry" maxlength="2" placeholder="US">
+            </label>
+          </fieldset>
+
+          <fieldset class="fields coordinates" data-panel="coordinates">
+            <label>
+              <span>Latitude</span>
+              <input id="lat" name="lat" inputmode="decimal" placeholder="41.8781">
+            </label>
+            <label>
+              <span>Longitude</span>
+              <input id="lon" name="lon" inputmode="decimal" placeholder="-87.6298">
+            </label>
+            <button id="use-location" class="secondary" type="button">Use my location</button>
+          </fieldset>
+
+          <button class="primary" type="submit">Get weather</button>
+        </form>
+      </section>
+
+      <section class="result-surface" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <div class="weather-mark" aria-hidden="true"></div>
+          <p>Enter a location to view current conditions.</p>
+        </div>
+        <div id="status" class="status" hidden></div>
+        <article id="weather-result" class="weather-result" hidden></article>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+
